@@ -30,7 +30,7 @@ cpanm --verbose --installdeps .
 
 5. Run the app:
 ```shell
-morbo phrase-generator.pl --verbose --listen http://127.0.0.1:3333
+morbo --verbose --listen http://127.0.0.1:3333 phrase-generator.pl
 ```
 
 6. Browse to http://127.0.0.1:3333/
