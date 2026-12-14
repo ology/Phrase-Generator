@@ -8,7 +8,7 @@ no warnings qw(experimental::try);
 
 use Data::Dumper::Compact qw(ddc);
 use Getopt::Long qw(GetOptionsFromArray);
-use MIDI::RtMidi::FFI::Device ();
+use MIDI::RtMidi::Util qw(out_port);
 use MIDI::Util qw(dura_size midi_dump scale_names);
 use Music::Scales qw(get_scale_MIDI);
 use Music::VoicePhrase ();
@@ -225,12 +225,7 @@ sub recompute_timing {
 
 sub open_midi {
     return if $midi_out;
-    $midi_out = RtMidiOut->new;
-    try { $midi_out->open_virtual_port('RtMidiOut') } # needed for mac
-    catch ($e) { warn 'Not a Mac' if $opt{verbose} }
-    sleep(1); # band-aid the race condition
-    try { $midi_out->open_port_by_name(qr/\Q$opt{port}/i) }
-    catch ($e) { die "Can't open MIDI port $opt{port}\n" }
+    $midi_out = out_port($opt{port});
     say "Sending MIDI to $opt{port} at $opt{bpm} BPM" if $opt{verbose};
     $midi_out->start;
 }
@@ -405,6 +400,7 @@ sub stop_sequencer {
     %voice_owner = ();
     try {
         $midi_out->stop;
+        $midi_out->panic;
         $midi_out->close_port;
     }
     catch ($e) {
