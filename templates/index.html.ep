@@ -479,7 +479,7 @@ disabled
       % }
     </select>
   </label>
-  <label><input type="checkbox" name="verbose" value="1" <%= $opt->{verbose} ? 'checked' : '' %>> verbose</label>
+  <label><input type="checkbox" name="verbose" value="1" <%= $opt->{verbose} ? 'checked' : '' %>> Verbose</label>
   <p></p>
   <button type="submit" <%= $running ? 'disabled' : '' %>>Save</button>
 </form>
